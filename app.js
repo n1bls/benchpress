@@ -1,4 +1,3 @@
-}
 const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
@@ -8,17 +7,15 @@ if (user) {
   document.getElementById('greeting').textContent = `Привет, ${user.first_name}!`;
 }
 
-const payloadInput = document.getElementById('payload');
+const weightInput = document.getElementById('weight');
+const repsInput = document.getElementById('reps');
+const maxWeightInput = document.getElementById('maxWeight');
 const sendBtn = document.getElementById('sendBtn');
 
 sendBtn.addEventListener('click', () => {
-  const value = payloadInput.value.trim();
+  const weight = Number(weightInput.value)  ||  0;
+  const reps = Number(repsInput.value) || 0;
 
-  if (!value) {
-    tg.HapticFeedback.notificationOccurred('error');
-    return;
-  }
+  const total = weight * reps * 0.0333 + weight;
 
-  tg.HapticFeedback.impactOccurred('medium');
-  tg.sendData(JSON.stringify({ action: 'submit', text: value }));
-});
+  maxWeightInput.value = Number(total.toFixed(2));

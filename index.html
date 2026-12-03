@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mini App</title>
+  <title>Сфдс</title>
   <link rel="stylesheet" href="style.css" />
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <div class="card">
-    <h1 id="greeting">Привет!</h1>
-    <p>Мини-приложение успешно подключено к Telegram.</p>
+    <h1 id="greeting">Калькулятор по жиму лежа по Wendler</h1>
+    <p>Заполните форму ниже и нажмите кнопку </p>
     <div class="input-group">
-      <input type="text" id="payload" placeholder="Введите данные для отправки в бота..." />
+      <input type="text" id="weight" placeholder="Вес" />
+      <input type="text" id="reps" placeholder="Количество повторений" />
+      <input type="text" id="maxWeight" disabled placeholder="Максимальный вес на раз" />
     </div>
   </div>
 
-  <button class="btn" id="sendBtn">Отправить в бота</button>
+  <button class="btn" id="sendBtn">Рассчитать</button>
 
   <script src="app.js"></script>
 </body>
