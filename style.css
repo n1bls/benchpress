@@ -1,6 +1,27 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0B1219;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #ffffff;
+}
+
+.app-wrapper {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+/* Шапка (Header) */
 .app-header {
+  width: 100%;
   display: flex;
-  justify-content: space-between; /* Разносит заголовок влево, а переключатель вправо */
+  justify-content: space-between;
   align-items: center;
   background-color: #131B26;
   border-top: 1px solid #2A3B4C;
@@ -8,7 +29,6 @@
   padding: 14px 16px;
 }
 
-/* Левая часть (Заголовок) */
 .header-title h1 {
   margin: 0;
   font-size: 18px;
@@ -31,7 +51,7 @@
   color: #2990ff;
 }
 
-/* Правая часть (КГ / LBS + Тумблер) */
+/* Переключатель КГ / LBS */
 .unit-switch {
   display: flex;
   align-items: center;
@@ -45,10 +65,9 @@
 }
 
 .unit-label .active-unit {
-  color: #2990ff; /* Подсветка выбранного КГ синим */
+  color: #2990ff;
 }
 
-/* Стилизация тумблера (Switch) */
 .switch {
   position: relative;
   display: inline-block;
@@ -66,7 +85,7 @@
   position: absolute;
   cursor: pointer;
   inset: 0;
-  background-color: #2990ff; /* Синий фон как в Telegram */
+  background-color: #2990ff;
   border-radius: 34px;
   transition: 0.3s;
 }
@@ -78,26 +97,74 @@
   width: 20px;
   left: 3px;
   bottom: 3px;
-  background-color: #131B26; /* Темный кружок внутри тумблера */
+  background-color: #131B26;
   border-radius: 50%;
   transition: 0.3s;
-  transform: translateX(20px); /* По умолчанию сдвинут вправо, как на картинке */
+  transform: translateX(20px);
 }
 
-/* Если чекбокс нажат (переключено на LBS) */
 input:checked + .slider::before {
   transform: translateX(0);
 }
 
-body {
-  margin: 0;
-  background-color: #0B1219; /* Общий фон */
+/* Основной контент и общие карточки */
+.app-content {
   display: flex;
-  justify-content: center; /* Центрируем "экран телефона" на ПК */
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
 }
 
-.app-wrapper {
+.card {
+  background-color: #131B26;
+  border: 1px solid #2A3B4C;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* Панель ввода данных */
+.input-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.input-header label {
+  font-size: 14px;
+  color: #b0c4de;
+}
+
+.input-header input[type="number"] {
+  width: 80px;
+  background-color: #0B1219;
+  border: 1px solid #2A3B4C;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: right;
+  padding: 6px 10px;
+  outline: none;
+}
+
+.input-header input[type="number"]:focus {
+  border-color: #2990ff;
+}
+
+#reps-range {
   width: 100%;
-  max-width: 440px; /* Ширина мобильного экрана */
-  min-height: 100vh;
+  accent-color: #2990ff;
+  cursor: pointer;
 }
