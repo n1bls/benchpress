@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 BOT_TOKEN = os.getenv("BOT_TOKEN")  
-WEBAPP_URL = "https://n1bls.github.io/benchpress/"  # обязателен HTTPS
+WEBAPP_URL = "https://n1bls.github.io/benchpress/"  
 
 bot = telebot.TeleBot(BOT_TOKEN)
 
