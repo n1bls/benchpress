@@ -13,7 +13,7 @@ bot = telebot.TeleBot(BOT_TOKEN)
 @bot.message_handler(commands=["start"])
 def start(message):
     kb = ReplyKeyboardMarkup(resize_keyboard=True)
-    kb.add(KeyboardButton(text="Открыть Mini App", web_app=WebAppInfo(url=WEBAPP_URL)))
+    kb.add(KeyboardButton(text="Открыть калькулятор", web_app=WebAppInfo(url=WEBAPP_URL)))
     bot.send_message(message.chat.id, "Нажми кнопку ниже, чтобы открыть приложение:", reply_markup=kb)
 
 @bot.message_handler(content_types=["web_app_data"])
