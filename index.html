@@ -1,24 +1,27 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Сфдс</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+  <title>Калькулятор  1ПМ</title>
 </head>
 <body>
-  <div class="card">
-    <h1 id="greeting">Калькулятор по жиму лежа по Wendler</h1>
-    <p>Заполните форму ниже и нажмите кнопку </p>
-    <div class="input-group">
-      <input type="text" id="weight" placeholder="Вес" />
-      <input type="text" id="reps" placeholder="Количество повторений" />
-      <input type="text" id="maxWeight" disabled placeholder="Максимальный вес на раз" />
-    </div>
+  <header class="app-header">
+  <div class="header-title">
+    <h1>ЖИМ ЛЕЖА <span class="dot">•</span></h1>
+    <p>Калькулятор 1ПМ</p>
   </div>
 
-  <button class="btn" id="sendBtn">Рассчитать</button>
-
-  <script src="app.js"></script>
+  <div class="unit-switch">
+    <span class="unit-label"><span class="active-unit">КГ</span> / LBS</span>
+    <label class="switch">
+      <input type="checkbox" id="unit-toggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+    <main  class="app-content"></main> 
+</header>
 </body>
 </html>

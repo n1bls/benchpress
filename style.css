@@ -1,77 +1,103 @@
-:root {
-  --bg: #050505;
-  --card: #121216;
-  --accent: #4efd54;
-  --text: #ffffff;
-  --muted: #8e8e93;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  padding: 16px;
+.app-header {
   display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  justify-content: space-between; /* Разносит заголовок влево, а переключатель вправо */
+  align-items: center;
+  background-color: #131B26;
+  border-top: 1px solid #2A3B4C;
+  border-bottom: 1px solid #2A3B4C;
+  padding: 14px 16px;
 }
 
-.card {
-  background: var(--card);
-  border: 1px solid rgba(78, 253, 84, 0.2);
-  border-radius: 16px;
-  padding: 16px;
-  margin-bottom: 14px;
+/* Левая часть (Заголовок) */
+.header-title h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-h1 {
-  font-size: 20px;
-  margin-bottom: 6px;
-}
-
-p {
-  color: var(--muted);
+.header-title .dot {
+  color: #5ea5e8;
   font-size: 14px;
 }
 
-.input-group {
-  margin-top: 14px;
+.header-title p {
+  margin: 2px 0 0 0;
+  font-size: 14px;
+  color: #2990ff;
 }
 
-input {
-  width: 100%;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #2c2c34;
-  background: #1a1a20;
-  color: var(--text);
-  font-size: 15px;
-  outline: none;
+/* Правая часть (КГ / LBS + Тумблер) */
+.unit-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-input:focus {
-  border-color: var(--accent);
+.unit-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
 }
 
-.btn {
-  margin-top: auto;
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 12px;
-  background: var(--accent);
-  color: #050505;
-  font-weight: 700;
-  font-size: 16px;
+.unit-label .active-unit {
+  color: #2990ff; /* Подсветка выбранного КГ синим */
+}
+
+/* Стилизация тумблера (Switch) */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
   cursor: pointer;
+  inset: 0;
+  background-color: #2990ff; /* Синий фон как в Telegram */
+  border-radius: 34px;
+  transition: 0.3s;
 }
 
-.btn:active {
-  opacity: 0.85;
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #131B26; /* Темный кружок внутри тумблера */
+  border-radius: 50%;
+  transition: 0.3s;
+  transform: translateX(20px); /* По умолчанию сдвинут вправо, как на картинке */
+}
+
+/* Если чекбокс нажат (переключено на LBS) */
+input:checked + .slider::before {
+  transform: translateX(0);
+}
+
+body {
+  margin: 0;
+  background-color: #0B1219; /* Общий фон */
+  display: flex;
+  justify-content: center; /* Центрируем "экран телефона" на ПК */
+}
+
+.app-wrapper {
+  width: 100%;
+  max-width: 440px; /* Ширина мобильного экрана */
+  min-height: 100vh;
 }

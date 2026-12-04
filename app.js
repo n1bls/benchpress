@@ -1,21 +1,19 @@
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+const unitToggle = document.getElementById('unit-toggle');
+const unitLabel = document.querySelector('.unit-label');
 
-const user = tg.initDataUnsafe?.user;
-if (user) {
-  document.getElementById('greeting').textContent = `Привет, ${user.first_name}!`;
-}
+// Коэффициент перевода: 1 кг = 2.20462 lbs
+let isLbs = false;
 
-const weightInput = document.getElementById('weight');
-const repsInput = document.getElementById('reps');
-const maxWeightInput = document.getElementById('maxWeight');
-const sendBtn = document.getElementById('sendBtn');
+unitToggle.addEventListener('change', () => {
+  isLbs = unitToggle.checked;
 
-sendBtn.addEventListener('click', () => {
-  const weight = Number(weightInput.value)  ||  0;
-  const reps = Number(repsInput.value) || 0;
+  // Меняем подсветку текста КГ / LBS
+  if (isLbs) {
+    unitLabel.innerHTML = 'КГ / <span class="active-unit">LBS</span>';
+  } else {
+    unitLabel.innerHTML = '<span class="active-unit">КГ</span> / LBS';
+  }
 
-  const total = weight * reps * 0.0333 + weight;
-
-  maxWeightInput.value = Number(total.toFixed(2));
+  // Вызываем твою функцию пересчёта 1ПМ и таблицы
+  calculateAll();
+});
