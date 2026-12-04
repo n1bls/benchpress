@@ -15,7 +15,13 @@ const epleyBar = document.getElementById('epley-bar');
 const brzyckiBar = document.getElementById('brzycki-bar');
 const landerBar = document.getElementById('lander-bar');
 const oconnerBar = document.getElementById('oconner-bar');
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
 
+// Перекрашиваем верхнюю системную шапку и фон в цвета приложения
+tg.setHeaderColor('#131B26');
+tg.setBackgroundColor('#0B1219');
 const KG_TO_LBS = 2.20462;
 let isLbs = false;
 
